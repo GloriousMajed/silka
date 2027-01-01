@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silka · Your PC, like a console</title>
+<meta name="description" content="Silka turns your Windows PC into a console: all your games in one place, full screen, with your controller.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Silka · Your PC, like a console">
+<meta property="og:description" content="All your games in one place, full screen, with your controller.">
+<link rel="icon" href="logo-64.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0d;--ink:#fafafa;--soft:#a1a1a1;--line:rgba(255,255,255,.15);--card:rgba(250,250,250,.02);--blue:#8ab4f8}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 48px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;font-size:15px}
+nav{display:flex;align-items:center;gap:24px}
+nav img{display:block;width:30px;height:30px}
+nav i{width:1px;height:20px;background:var(--line)}
+nav a:hover,.foot a:hover{opacity:.75}
+.tag{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;line-height:18px;color:var(--soft);white-space:nowrap}
+.hero{padding:56px 0 48px;text-align:center}
+.hero .tag{display:inline-block;font-size:14px}
+.hero .tag a{text-decoration:underline;text-underline-offset:2px}
+h1{font-size:clamp(42px,7.4vw,72px);line-height:1.02;font-weight:600;letter-spacing:-.04em;margin-top:28px}
+.lead{font-size:20px;line-height:1.62;margin:26px auto 0;max-width:34em;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:10px;font-size:15px;font-weight:600;transition:background .15s,transform .15s}
+.btn svg{width:18px;height:18px}
+.btn.main{background:#fff;color:#0d0d0d}.btn.main:hover{background:#e4e4e7}
+.btn.alt{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.3)}.btn.alt:hover{background:rgba(255,255,255,.15)}
+.btn:active{transform:scale(.98)}
+.small{font-size:14px;color:var(--soft);margin-top:16px}
+section{padding:80px 0}
+h2{font-size:30px;line-height:1.27;font-weight:600;letter-spacing:-.025em}
+.sub{font-size:18px;margin-top:16px;max-width:672px}
+/* the blue panel */
+.panel{padding:48px;border-radius:20px;background:radial-gradient(90% 120% at 12% 10%,#2a3a66 0,transparent 70%),linear-gradient(150deg,#1c2740,#22344f);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:center}
+.steps{list-style:none;display:grid;gap:30px}
+.steps li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.dot{width:24px;height:24px;border-radius:50%;background:#fff;color:#0d0d0d;font-size:13px;font-weight:600;line-height:24px;text-align:center;flex:none}
+.steps b{font-weight:600;line-height:24px}
+.steps p{color:rgba(250,250,250,.72);font-size:15px;line-height:1.65;margin-top:2px}
+/* Silka, drawn */
+.tv{position:relative}
+.tv>.dot{position:absolute;z-index:2;box-shadow:0 0 0 2px #0d1119}
+.screen{container-type:inline-size;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.45);background:radial-gradient(60% 70% at 76% 30%,#e7a777 0,#a8506a 30%,transparent 70%),linear-gradient(200deg,#3d2450,#141a36 55%,#0b0d18)}
+.screen svg.art{position:absolute;inset:0;width:100%;height:100%}
+.screen .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,10,18,.72),transparent 62%),linear-gradient(0deg,rgba(6,7,12,.94),transparent 46%)}
+.tabs{position:absolute;top:5cqw;left:0;right:0;display:flex;justify-content:center;gap:2.6cqw;font-size:2cqw;line-height:3.6cqw;color:rgba(255,255,255,.75)}
+.tabs b{background:#fff;color:#111;border-radius:9cqw;padding:0 1.7cqw;font-weight:600}
+.clock{position:absolute;top:5cqw;right:4cqw;font-size:2.2cqw;line-height:3.6cqw}
+.row{position:absolute;top:13cqw;left:5cqw;display:flex;align-items:flex-start;gap:1.6cqw}
+.row i{display:block;width:10.5cqw;height:10.5cqw;border-radius:1.5cqw}
+.row i.on{width:14cqw;height:14cqw;box-shadow:0 0 0 .5cqw #fff,0 0 3cqw rgba(255,255,255,.35)}
+.g1{background:radial-gradient(circle at 70% 30%,#ffd9a8 0 14%,transparent 15%),linear-gradient(200deg,#c9667a,#3b2250)}
+.g2{background:linear-gradient(135deg,#1e7d78,#0d2f45)}
+.g3{background:radial-gradient(circle at 50% 110%,#f4b23f 0 45%,transparent 46%),#9f3a25}
+.g4{background:repeating-linear-gradient(115deg,#4b57d6 0 1.2cqw,#343ca6 1.2cqw 2.4cqw)}
+.g5{background:radial-gradient(circle at 50% 50%,#c8f0d1 0 18%,transparent 19%),#2c6a45}
+.g6{background:linear-gradient(0deg,#20242f 40%,#a9b8cf)}
+.name{position:absolute;left:5cqw;top:32cqw;font-size:4.6cqw;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.pills{position:absolute;left:5cqw;top:39.4cqw;display:flex;gap:1.4cqw;font-size:2.1cqw}
+.pills span{padding:0 3.4cqw;line-height:4.8cqw;border-radius:9cqw;background:rgba(15,17,26,.66);border:1px solid rgba(255,255,255,.2)}
+.pills .on{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.bar{position:absolute;bottom:4.4cqw;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:3.5cqw}
+.bar svg{width:2.8cqw;height:2.8cqw;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar span{display:grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;border:.35cqw solid #fff;background:rgba(255,255,255,.14)}
+.bar u{position:relative;display:grid;text-decoration:none}
+.bar u:after{content:"";position:absolute;top:-.5cqw;right:-.6cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#ff5a5a}
+/* cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.card small{display:block;font-size:12px;letter-spacing:.025em;color:var(--soft);line-height:16px}
+.card h3{font-size:20px;line-height:28px;font-weight:600;margin-top:4px}
+h3 span{color:var(--soft);font-weight:400}
+.card .note{font-size:14px;color:var(--soft);margin-top:20px}
+.list{display:grid;gap:8px;margin-top:20px}
+.list div{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:46px;font-size:14px;background:var(--bg)}
+.list div span{color:var(--soft);font-size:13px;text-align:right}
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.strip h3{font-size:16px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;line-height:22px}
+/* updates */
+.side{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.side .sub{margin-top:14px}
+.ask{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:34px 28px 30px;text-align:center;background:#131820;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.ask .ic{width:56px;height:56px;border-radius:50%;background:rgba(138,180,248,.18);display:grid;place-items:center;margin:0 auto}
+.ask .ic svg{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask h3{font-size:22px;font-weight:600;margin-top:18px}
+.ask ul{list-style:none;margin-top:10px;color:rgba(250,250,250,.8);font-size:15px;line-height:1.65}
+.ask .pair{display:flex;justify-content:center;gap:12px;margin-top:24px;font-size:15px}
+.ask .pair span{min-width:118px;line-height:40px;border-radius:99px;background:rgba(255,255,255,.14)}
+.ask .pair .on{background:#fff;color:#111;font-weight:600;box-shadow:0 0 22px rgba(255,255,255,.28)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.three h3{font-size:17px;margin-top:14px}
+.three p{font-size:15px;color:var(--soft);margin-top:4px}
+.end{text-align:center;padding:96px 0 120px}
+.end img{width:96px;height:96px}
+.end h2{font-size:36px;margin-top:16px}
+.end .sub{margin:14px auto 0}
+.help{max-width:640px;margin:40px auto 0;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.help b{color:var(--ink);font-weight:600}
+.foot{border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.foot .wrap{padding-top:24px;padding-bottom:32px}
+.foot a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:860px){.wrap{padding:0 20px}.panel{grid-template-columns:1fr;padding:28px 20px;gap:32px}.tv{order:-1}.two,.three,.side{grid-template-columns:1fr}.side{gap:32px}section{padding:56px 0}nav{gap:16px}.lead{font-size:18px}}
+@media (max-width:480px){header .tag{display:none}.hero{padding-top:32px}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Main"><a href="#top" aria-label="Silka"><img src="logo-64.png" alt=""></a><i></i><a href="#inside">What's inside</a><a href="#new">What's new</a></nav>
+<span class="tag">Version 1.1.2</span>
+</div></header>
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<span class="tag">For Windows, made for the controller</span>
+<h1>Your PC.<br>Like a console.</h1>
+<p class="lead">Silka puts all your games in one place, full screen on your TV or monitor. Sit back, pick up your controller and play.</p>
+<div class="go">
+<a class="btn main" href="https://github.com/GloriousMajed/silka/releases/latest/download/Silka-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+<a class="btn alt" href="#new">What's new</a>
+</div>
+<p class="small">Windows 10 and 11 · Free · 227 MB · One file</p>
+</div>
+
+<div class="panel">
+<ol class="steps">
+<li><span class="dot">1</span><div><b>Your games</b><p>Every game you have, in one row. Stop on one and its own picture fills the screen.</p></div></li>
+<li><span class="dot">2</span><div><b>Press A, play</b><p>Silka starts the game and steps back, so the game gets your whole PC.</p></div></li>
+<li><span class="dot">3</span><div><b>One menu for everything</b><p>Friends, downloads, sound and power. It opens over a running game too.</p></div></li>
+</ol>
+<div class="tv" role="img" aria-label="Silka's home: a row of games, the chosen game's picture behind it, and the menu at the bottom">
+<span class="dot" style="left:-12px;top:22%">1</span><span class="dot" style="left:-12px;top:64%">2</span><span class="dot" style="right:-12px;bottom:6%">3</span>
+<div class="screen">
+<svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="118" cy="33" r="14" fill="#ffe3bd"/><path d="M60 74 92 42l13 15 12-19 43 42v20H60z" fill="#3a2149" opacity=".85"/><path d="M40 84 78 60l20 13 22-17 40 26v18H40z" fill="#1d1733"/><path d="M0 90c34-10 62 2 92-4s46-6 68 0v14H0z" fill="#0c0d1a"/></svg>
+<div class="shade"></div>
+<div class="tabs"><b>All games</b><span>Installed</span><span>Recently played</span><span>Favorites</span></div><div class="clock">9:41 PM</div>
+<div class="row"><i class="g1 on"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i><i class="g6"></i></div>
+<div class="name">Last Light</div>
+<div class="pills"><span class="on">Play</span><span>Details</span></div>
+<div class="bar"><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 19c0-3.4 2.6-5.4 6-5.4s6 2 6 5.4M16 5.2a3.2 3.2 0 0 1 0 5.8M18 14c2 .7 3 2.500 3 5"/></svg></span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><u><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500M12 8v4.500l3 1.800"/></svg></u></div>
+</div></div>
+</div>
+</div>
+
+<section id="inside"><div class="wrap">
+<h2>A console, with everything your PC can do</h2>
+<p class="sub">No desktop, no mouse, no windows to close. Everything is big enough to read from the couch and works with the controller alone.</p>
+<div class="two">
+<div class="card"><small>FOR PLAYING</small><h3>Games <span>· from any store</span></h3>
+<div class="list"><div>Steam and other stores<span>Side by side</span></div><div>Games you add yourself<span>Same look</span></div><div>Time to beat, achievements<span>On the game's page</span></div><div>Your clips and screenshots<span>Sorted by game</span></div></div>
+<p class="note">Your games stay where they are. Silka only shows and starts them.</p></div>
+<div class="card"><small>FOR FRIENDS</small><h3>Together <span>· without leaving the game</span></h3>
+<div class="list"><div>Who is online<span>Steam and Discord</span></div><div>Messages<span>Read and answer</span></div><div>Voice channels<span>Join, mute, volume</span></div><div>A friend's stream<span>Full screen or in a corner</span></div></div>
+<p class="note">Connecting Steam and Discord is optional, and Discord needs its own app.</p></div>
+</div>
+<div class="card strip"><h3>Speaks your language</h3><div class="chips"><span>English</span><span lang="ar">العربية</span><span lang="de">Deutsch</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="pt-BR">Português</span><span lang="zh-CN">简体中文</span><span lang="ja">日本語</span><span>Filipino</span></div></div>
+</div></section>
+
+<section id="new"><div class="wrap side">
+<div><h2>New versions come to you</h2>
+<p class="sub">When there is a new Silka, it tells you on the home and says what's new. Press Update: it closes for a moment and opens again. Your games, profiles and settings stay.</p>
+<p class="small">Nothing is installed before you press Update, and never during a game.</p></div>
+<div class="ask"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500M12 8v4.500l3 1.800"/></svg></div>
+<h3>What's new in Silka 1.1.2</h3><ul><li>Complete in eight languages, with a new Arabic</li><li>A new first setup and a short tour</li><li>Updates from inside Silka</li></ul>
+<div class="pair" aria-hidden="true"><span>Later</span><span class="on">Update</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Ready in a few minutes</h2>
+<p class="sub">Silka sets itself up and asks the rest, one question at a time.</p>
+<div class="three">
+<div class="card"><span class="dot" style="display:block">1</span><h3>Open the file</h3><p>It installs by itself and puts Silka on your desktop.</p></div>
+<div class="card"><span class="dot" style="display:block">2</span><h3>Pick up the controller</h3><p>Choose your language, your profile and what to connect.</p></div>
+<div class="card"><span class="dot" style="display:block">3</span><h3>Play</h3><p>Your games show up with their covers, and a short tour shows the buttons.</p></div>
+</div></div></section>
+
+<div class="wrap end">
+<img src="logo-256.png" alt=""><h2>Take the couch</h2><p class="sub">Free, one file, ready tonight.</p>
+<div class="go"><a class="btn main" href="https://github.com/GloriousMajed/silka/releases/latest/download/Silka-Setup.exe">Download for Windows</a></div>
+<p class="help">If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. Silka is new and not signed yet, so Windows doesn't know it.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Silka is built on <a href="https://playnite.link">Playnite</a> by Josef Nemec and the <a href="https://github.com/mattxslv/Selene">Selene</a> theme by Matthew Silva. Not affiliated with either, or with Steam or Discord.</div></footer>
+</body>
+</html>
