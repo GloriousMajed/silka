@@ -1,3 +1,3 @@
 # Onlo
 
-Onlo: your PC, like a console. Download it here: https://GloriousMajed.github.io/silka/
+Onlo: your PC, like a console. It has a new home: https://onloglobal.com/
